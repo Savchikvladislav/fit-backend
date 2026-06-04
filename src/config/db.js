@@ -1,15 +1,19 @@
 const { Pool } = require('pg');
+require('dotenv').config();
 
 // Определяем, в какой среде работаем
-const isProduction = !!process.env.DATABASE_URL;
+const isProduction = process.env.NODE_ENV === 'production';
 
-// Настройки подключения
 let poolConfig;
 
 if (isProduction) {
-  // В продакшене (Railway) используем DATABASE_URL
+  // Railway предоставляет отдельные переменные, собираем из них строку подключения
   poolConfig = {
-    connectionString: process.env.DATABASE_URL,
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
     ssl: {
       rejectUnauthorized: false  // Railway требует SSL
     }
